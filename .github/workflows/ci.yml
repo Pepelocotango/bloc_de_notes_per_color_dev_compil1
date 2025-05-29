@@ -44,3 +44,9 @@ jobs:
           else
             echo "No existeix la carpeta dist"
           fi
+      - name: Desa la carpeta dist com a artifact
+        if: success() && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
