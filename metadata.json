@@ -1,0 +1,6 @@
+{
+  "name": "Bloc de Notes per Color",
+  "description": "Una aplicació web per prendre notes que s'organitzen automàticament per colors de fons (verd, groc, vermell). Dissenyada amb una estètica inspirada en Ubuntu per a una experiència d'escriptori.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}

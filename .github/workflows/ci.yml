@@ -1,0 +1,46 @@
+name: Compilar projecte Vite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Mostra variables d'entorn i sistema
+        run: |
+          echo "Node version: $(node -v)"
+          echo "NPM version: $(npm -v)"
+          uname -a
+          lsb_release -a || true
+          env
+      - name: Checkout codi
+        uses: actions/checkout@v4
+      - name: Instal·lar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Mostra versió de Node i NPM
+        run: |
+          node -v
+          npm -v
+      - name: Llista arxius abans d'instal·lar
+        run: ls -lAh
+      - name: Instal·lar dependències (verbose)
+        run: npm ci --verbose
+      - name: Llista arxius després d'instal·lar
+        run: ls -lAh
+      - name: Compilar projecte (verbose)
+        run: npm run build --verbose || { echo "Error a la compilació"; exit 1; }
+      - name: Llista arxius després de compilar
+        run: ls -lAh
+      - name: Mostra logs de la carpeta dist (si existeix)
+        run: |
+          if [ -d dist ]; then
+            ls -lAh dist
+          else
+            echo "No existeix la carpeta dist"
+          fi
