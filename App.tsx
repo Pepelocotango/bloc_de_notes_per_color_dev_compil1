@@ -60,8 +60,8 @@ const App: React.FC = () => {
   }, [notes]);
 
   return (
-    <div className={`min-h-screen flex flex-col items-center justify-center p-4 bg-gray-900`}>
-      <div className={`${UBUNTU_DARK_GRAY} ${UBUNTU_WINDOW_BORDER} w-full max-w-4xl h-[90vh] shadow-2xl rounded-lg border flex flex-col overflow-hidden`}>
+    <div className={`min-h-screen flex flex-col items-center justify-center bg-gray-900`}>
+      <div className={`${UBUNTU_DARK_GRAY} ${UBUNTU_WINDOW_BORDER} w-full h-screen border flex flex-col overflow-hidden`}>
         {/* Simulated Title Bar */}
         <div className={`${UBUNTU_MEDIUM_GRAY} text-gray-200 px-4 py-2 text-center font-semibold text-lg border-b ${UBUNTU_WINDOW_BORDER}`}>
           Bloc de Notes per Color (Estil Ubuntu)
